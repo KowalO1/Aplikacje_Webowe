@@ -44,8 +44,8 @@ let currentBirdFrame = 0;
 let FrameCounter = 0;
 let score = 0;
 let gameState = "start";
-let pipeSpawnInterval = 100;
-let framesSinceLastPipe = 100;
+let pipeSpawnInterval = 80;
+let framesSinceLastPipe = 80;
 let recordSpinTimer = 0; // 180 klatek = 3 sekundy przy 60 FPS
 let isNewRecord = false;
 
@@ -55,20 +55,34 @@ let ghostTimer = 0; // czas pozostały w klatkach (300 = 5 sek przy 60 FPS)
 let fastForwardTargetScore = 0;
 let isFastForward = false;
 
+// funkcja obslugujaca start gry i skok
+function triggerJump() {
+  if (gameState === "start") {
+    gameState = "playing";
+    bird.velocity = bird.jump;
+    swooshSound.play();
+    wingSound.currentTime = 0;
+    wingSound.play();
+  } else if (gameState === "playing" && !isFastForward) {
+    bird.velocity = bird.jump;
+    wingSound.currentTime = 0;
+    wingSound.play();
+  }
+}
+
+// sterowanie klawiatura (komputer)
 document.addEventListener("keydown", function (event) {
   if (event.code === "Space") {
-    if (gameState === "start") {
-      gameState = "playing";
-      bird.velocity = bird.jump;
-      swooshSound.play();
-      wingSound.currentTime = 0;
-      wingSound.play();
-    } else if (gameState === "playing" && !isFastForward) {
-      bird.velocity = bird.jump;
-      wingSound.currentTime = 0;
-      wingSound.play();
-    }
+    event.preventDefault();
+    triggerJump();
   }
+});
+
+// sterowanie dotykiem i mysza (telefon / tablet / komputer)
+gameCanvas.addEventListener("pointerdown", function (event) {
+  if (gameState === "gameover") return;
+  event.preventDefault();
+  triggerJump();
 });
 
 // numery
@@ -164,8 +178,8 @@ gameCanvas.addEventListener("click", function (event) {
     bird.velocity = 0;
     score = 0;
     FrameCounter = 0;
-    pipeSpawnInterval = 100;
-    framesSinceLastPipe = 100;
+    pipeSpawnInterval = 80;
+    framesSinceLastPipe = 80;
     ghostTimer = 0;
     isFastForward = false;
     fastForwardTargetScore = 0;

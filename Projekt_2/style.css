@@ -1,4 +1,39 @@
-canvas {
-  width: 288px;
-  height: 512px;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #222; /* ciemne tło po bokach na szerokich ekranach */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* blokuje paski przewijania */
+}
+
+#gameCanvas {
+  /* Dopasowanie do pełnej wysokości lub szerokości ekranu z zachowaniem proporcji 288:512 */
+  height: 100dvh;
+  width: auto;
+  max-width: 100vw;
+  max-height: 100dvh;
+  aspect-ratio: 288 / 512;
+  display: block;
+
+  /* Ostre piksele dla grafik retro */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  /* Blokada zoomowania przy dotyku na telefonie */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Na bardzo wąskich ekranach (np. pionowy telefon) wypełnij szerokość */
+@media (max-aspect-ratio: 288/512) {
+  #gameCanvas {
+    width: 100vw;
+    height: auto;
+  }
 }
