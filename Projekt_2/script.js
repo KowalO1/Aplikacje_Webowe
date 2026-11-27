@@ -44,8 +44,8 @@ let currentBirdFrame = 0;
 let FrameCounter = 0;
 let score = 0;
 let gameState = "start";
-let pipeSpawnInterval = 80;
-let framesSinceLastPipe = 80;
+let pipeSpawnInterval = 100;
+let framesSinceLastPipe = 100;
 let recordSpinTimer = 0; // 180 klatek = 3 sekundy przy 60 FPS
 let isNewRecord = false;
 
@@ -178,8 +178,8 @@ gameCanvas.addEventListener("click", function (event) {
     bird.velocity = 0;
     score = 0;
     FrameCounter = 0;
-    pipeSpawnInterval = 80;
-    framesSinceLastPipe = 80;
+    pipeSpawnInterval = 100;
+    framesSinceLastPipe = 100;
     ghostTimer = 0;
     isFastForward = false;
     fastForwardTargetScore = 0;
